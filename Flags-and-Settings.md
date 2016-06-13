@@ -31,12 +31,12 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * id=MN
 * description=More than `maxMatchedNormalAlleleProportion` of mutant alleles that were >= `minNormMutAllelequal` base quality found in the matched normal
 
-[pentamericMotifFlag]
+### pentamericMotifFlag
 * info=0
 * id=PT
 * description=Mutant alleles all on one direction of read (1rd allowed on opposite strand) and in second half of the read. Second half of read contains the motif GGC[AT]G in sequenced orientation and the mean base quality of all bases after the motif was less than `pentamerMinPassAvgQual`
 
-[avgMapQualFlag]
+### avgMapQualFlag
 * info=0
 * id=MQ
 * description=Mean mapping quality of the mutant allele reads was < `minPassAvgMapQual`
