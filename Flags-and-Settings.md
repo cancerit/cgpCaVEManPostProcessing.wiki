@@ -117,7 +117,7 @@ type=Flag
 optname=ab
 filename=codingexon_regions.sub.bed.gz
 
-### lowMutBurdenFlag
+### lowMutBurdenFlag
 * info=0
 * id=LMB
 * description=Proportion of mutant alleles was < 10 pct
