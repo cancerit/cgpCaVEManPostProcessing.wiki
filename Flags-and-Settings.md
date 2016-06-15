@@ -159,7 +159,7 @@ Filter positions called where normal variant allele fraction (VAF) and tumour sa
 * description=Tumour sample mutant allele proportion - normal sample mutant allele proportion < `matchedNormalMaxMutProportion`
 
 ### alignmentScoreReadLengthAdjustedFlag
-A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user.
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user. This value is adjusted for the length of the reads, whereas [alnScoreMedianFlag](#alnScoreMedianFlag) is not. This allows for a standard cutoff in all data rather than on a readl length basis.
 * info=1
 * val=1
 * id=ASRD
@@ -175,7 +175,7 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * description=A soft flag median number of soft clipped bases in variant supporting reads
 
 ### alnScoreMedianFlag
-
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user.
 * info=1
 * val=1
 * type=Float
