@@ -1,6 +1,6 @@
 # Flags and Settings
 
-This page describes the [flags](#flags) that can be applied to substitution data and the settings available to modify them. 
+This page describes the [flags](#flags) that can be applied to substitution data and the [settings](#settings) available to modify them. 
 
 ## Flags
 
@@ -181,3 +181,5 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * type=Float
 * id=ASMD
 * description=A soft flag median alignement score of reads showing the variant allele
+
+## Settings
