@@ -184,4 +184,4 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 
 ## Settings
 
-All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)) in our distribution. 
+All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). 
