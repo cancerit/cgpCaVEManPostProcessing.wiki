@@ -4,10 +4,10 @@ This page describes the [flags](#flags) that can be applied to substitution data
 
 ## Flags
 
-This section explains the contents of the [`flag.to.vcf.convert.ini`](flag.to.vcf.convert.ini) file, with teh addition of a more detailed explanation of why we use the flag.
+This section explains the contents of the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file, with teh addition of a more detailed explanation of why we use the flag.
 
 * `id` the id of the flag. This value is in the FILTER field should the position fail the flag
-* `description` may contain variable names. These correspond to variables in the `flag.vcf.config.ini` file and are the variables that can be adjusted with sequence-type or species.
+* `description` may contain variable names. These correspond to variables in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file and are the variables that can be adjusted with sequence-type or species.
 * `info=[1|0]` info=1 defines that this is an INFO field flag ('soft flag') rather than a true filter (FILTER field).
 * If info=1 more fields are permitted:
  * `type` [Flag|Float etc] The type of INFO entry this corresponds to. See the [VCF spec]()
@@ -180,8 +180,8 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * val=1
 * type=Float
 * id=ASMD
-* description=A soft flag median alignement score of reads showing the variant allele
+* description=A soft flag median alignment score of reads showing the variant allele
 
 ## Settings
 
-All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. 
+All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)) in our distribution. 
