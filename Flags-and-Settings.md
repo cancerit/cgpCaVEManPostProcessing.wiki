@@ -4,7 +4,7 @@ This page describes the [flags](#flags) that can be applied to substitution data
 
 ## Flags
 
-This section explains the contents of the `flag.to.vcf.convert.ini` file. 
+This section explains the contents of the [`flag.to.vcf.convert.ini`](config/flag.to.vcf.convert.ini) file, with teh addition of a more detailed explanation of why we use the flag.
 
 * `id` the id of the flag. This value is in the FILTER field should the position fail the flag
 * `description` may contain variable names. These correspond to variables in the `flag.vcf.config.ini` file and are the variables that can be adjusted with sequence-type or species.
@@ -17,31 +17,38 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
   * `filename` The filename name passed to the commandline option containing the file to intersect with
 
 ### depthFlag
+This flag ensures we have reasonable depth of _real_ alleles in the tumour sample. Using base quality as a filter for _realness_.
+
 * info=0
 * id=DTH
 * description=Less than 1/3 mutant alleles were >= `minDepthQual` base quality
 
 ### readPositionFlag
+This flag tries to account for the drop in accuracy towards the end of each read.
 * info=0
 * id=RP
 * description=Coverage was less than minRdPosDepth and no mutant alleles were found in the first 2/3 of a read (shifted `readPosBeginningOfReadIgnoreProportion` from the start and extended `readPosTwoThirdsOfReadExtendProportion` more than 2/3 of the read length)
 
 ### matchedNormalFlag
+Looks for reads in the normal sample containing the high base quality mutant alleles. 
 * info=0
 * id=MN
 * description=More than `maxMatchedNormalAlleleProportion` of mutant alleles that were >= `minNormMutAllelequal` base quality found in the matched normal
 
 ### pentamericMotifFlag
+Presence of the motif `GGC[AT]G` in sequenced orientation causes a drop in mean base quality and largely increased base miscalling - this leads to increased false positives if not filtered. 
 * info=0
 * id=PT
 * description=Mutant alleles all on one direction of read (1rd allowed on opposite strand) and in second half of the read. Second half of read contains the motif GGC[AT]G in sequenced orientation and the mean base quality of all bases after the motif was less than `pentamerMinPassAvgQual`
 
 ### avgMapQualFlag
+Ensures good evidence is present in the tumour for a mutation by checking the mean mapping quality of mutant allele containing reads. 
 * info=0
 * id=MQ
 * description=Mean mapping quality of the mutant allele reads was < `minPassAvgMapQual`
 
 ### germlineIndelFlag
+Germline indels can appear to be substitutions as part of the mapping process. This flag excludes germline indel positions.
 * info=0
 * id=GI
 * description=Position falls within a germline indel using the supplied bed file
@@ -49,16 +56,19 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * optname=g
 
 ### tumIndelDepthFlag
+A high proportion of indels in reads mapped that also cover the mutant position can lead to an increased likelihood of false positive.
 * info=0
 * id=TI
 * description=More than `maxTumIndelProportion` percent of reads covering this position contained an indel according to mapping
 
 ### sameReadPosFlag
+Useful only in paired end, non PCR based sequencing types. Checks for piling up of mutant alleles at the same read position. 
 * info=0
 * id=SRP
 * description=More than `samePosMaxPercent` percent of reads contain the mutant allele at the same read position
 
 ### simpleRepeatFlag
+Simple repeats can cause sequencing to encounter something similar to slippage in capillary sequencing. Flagging simple repeats can remove false positives.
 * info=1
 * val=0
 * id=SR
@@ -69,6 +79,7 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * filename=simple_repeats.bed.gz
 
 ### centromericRepeatFlag
+Centromeric repeats may lead to mismapped regions. Excluding these reduces false positives.
 * info=0
 * id=CR
 * description=Position falls within a centromeric repeat using the supplied bed file
@@ -77,6 +88,7 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * intersect=1
 
 ### snpFlag
+A soft flag (in the INFO field), represents a position known to contain a SNP via intersecting with the provided bgzipped, tabix indexed bed file of SNPs.
 * info=1
 * val=0
 * id=SNP
@@ -87,11 +99,13 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * filename=snps.bed.gz
 
 ### phasingFlag
+DESCRIPTION OF PHASING FLAG
 * info=0
 * id=PH
 * description=Mutant reads were on one strand (permitted proportion on other strand: `maxPhasingMinorityStrandReadProportion`), and mean mutant base quality was less than `minPassPhaseQual`
 
 ### annotationFlag
+Useful in sequencing types targeting genes and introns etc data (eg WXS) where positions are expected to be annotatable. This flag uses a bgzipped, tabix indexed bed file of annotatable positions to exclude those positions that can't be annotated.
 * info=0
 * id=AN
 * description=Position could not be annotated against a transcript using the supplied bed file
@@ -100,6 +114,7 @@ This section explains the contents of the `flag.to.vcf.convert.ini` file.
 * filename=gene_regions.bed.gz
 
 ### hiSeqDepthFlag
+Filters regions of high sequencing depth, usually caused by mismapped in the alignment process, therefore highly likely to be false positives.
 info=0
 id=HSD
 description=Position falls within a high sequencing depth region using the supplied bed file
@@ -108,6 +123,7 @@ optname=b
 filename=hi_seq_depth.bed.gz
 
 ### codingFlag
+Useful in sequencing types targeting coding regions etc (eg AMPLICON) where positions are expected to be coding. This soft flag (INFO field) uses a bgzipped, tabix indexed bed file of coding positions to exclude those positions that aren't annotated as coding.
 info=1
 val=0
 id=CA
@@ -118,27 +134,32 @@ optname=ab
 filename=codingexon_regions.sub.bed.gz
 
 ### lowMutBurdenFlag
+Excludes mutations where the variant allele fraction in the tumour sample is less than 10%. Useful where specificity is required. It is inadvisable to apply this flag to data where subclonal mutations are being investigated.
 * info=0
 * id=LMB
 * description=Proportion of mutant alleles was < 10 pct
 
 ### unmatchedNormalVcfFlag
+Excludes mutations where the change from reference to mutant allele matches an entry in the provided unmatched normal panel. Called VCF for historical reasons. A bed file is more efficient. 
 * info=0
 * id=VUM
 * description=Position has >= `vcfUnmatchedMinMutAlleleCvg` mutant allele present in at least `vcfUnmatchedMinSamplePct` percent unmatched normal samples in the unmatched VCF.
 * optname=umv
 
 ### singleEndFlag
+Remove mutations with coverage on both strands but evidence only on one strand.
 * info=0
 * id=SE
 * description=Coverage is >= `minSingleEndCoverage` on each strand but mutant allele is only present on one strand
 
 ### matchedNormalProportion
+Filter positions called where normal variant allele fraction (VAF) and tumour sample VAF are not sufficiently different.
 * info=0
 * id=MNP
 * description=Tumour sample mutant allele proportion - normal sample mutant allele proportion < `matchedNormalMaxMutProportion`
 
 ### alignmentScoreReadLengthAdjustedFlag
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user.
 * info=1
 * val=1
 * id=ASRD
@@ -146,6 +167,7 @@ filename=codingexon_regions.sub.bed.gz
 * description=A soft flag median (read length adjusted) alignment score of reads showing the variant allele
 
 ### clippingMedianFlag
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, another flag taking the number of clipped bases in variant supporting reads into account. Excessive clipping can lead to false positives and poorly mapped reads. By providing the median count clipped bases in reads presenting the variant allele we provide a filtering opportunity on the side of the user.
 * info=1
 * val=1
 * type=Float
@@ -153,6 +175,7 @@ filename=codingexon_regions.sub.bed.gz
 * description=A soft flag median number of soft clipped bases in variant supporting reads
 
 ### alnScoreMedianFlag
+
 * info=1
 * val=1
 * type=Float
