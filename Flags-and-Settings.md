@@ -183,3 +183,5 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * description=A soft flag median alignement score of reads showing the variant allele
 
 ## Settings
+
+All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. 
