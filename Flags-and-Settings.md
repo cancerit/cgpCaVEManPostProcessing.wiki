@@ -191,11 +191,11 @@ All the highlighted settings highlighted in the [flags](#flags) section above ar
 
 <SPECIES>_<SEQ_TYPE> <SECTIONNAME>, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
 
-[### PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
+### [PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
 Contains the parameters listed above and related values.
 
-[### FLAGLIST](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L75)
+### [FLAGLIST](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L75)
 The list of flags to be applied to this sequencing type/species combination. The flag name is equal to the section title in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file.
 
-[### BEDFILES](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L96)
+### [BEDFILES](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L96)
 The name (without location) of the bgzipped bed files used by certain flags (for example snps.gz).
