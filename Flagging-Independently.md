@@ -1,3 +1,5 @@
+# Running cgpCaVEManPostProcessing as a Separate Process
+
 Filtering CaVEMan results can be run separately to the cgpCaVEManWrapper process. 
 The following is an example command:
 
@@ -16,4 +18,3 @@ cgpFlagCaVEMan.pl -i <file_for_flagging.vcf> \
 -flagConfig <flag.vcf.config.ini> \
 -flagToVcfConfig <path to flag.to.vcf.convert.ini>
 ```
-
