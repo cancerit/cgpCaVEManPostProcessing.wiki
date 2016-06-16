@@ -2,8 +2,8 @@
 
 This page describes the [flags](#flags) that can be applied to substitution data and the [settings](#settings) available to modify them. 
 
-1. [flags](#flags)
-2. [settings](#settings)
+1. [Flags](#flags)
+2. [Flag Settings](#flag-settings)
 
 ## Flags
 
@@ -185,7 +185,7 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * id=ASMD
 * description=A soft flag median alignment score of reads showing the variant allele
 
-## Settings
+## Flag Settings
 
 All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
 
