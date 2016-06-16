@@ -189,7 +189,7 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 
 All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
 
-<SPECIES>_<SEQ_TYPE> <SECTIONNAME>, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
+<SPECIES>_<SEQ_TYPE> <SECTION_NAME>, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
 
 ### [PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
 Contains the parameters listed above and related values.
