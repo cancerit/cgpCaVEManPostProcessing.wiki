@@ -2,9 +2,12 @@
 
 This page describes the [flags](#flags) that can be applied to substitution data and the [settings](#settings) available to modify them. 
 
+1. [flags](#flags)
+2. [settings](#settings)
+
 ## Flags
 
-This section explains the contents of the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file, with teh addition of a more detailed explanation of why we use the flag.
+This section explains the contents of the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file, with the addition of a more detailed explanation of why we use the flag.
 
 * `id` the id of the flag. This value is in the FILTER field should the position fail the flag
 * `description` may contain variable names. These correspond to variables in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file and are the variables that can be adjusted with sequence-type or species.
@@ -184,7 +187,9 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 
 ## Settings
 
-All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis:
+All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
+
+<SPECIES>_<SEQ_TYPE> <SECTIONNAME>, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
 
 [### PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
 Contains the parameters listed above and related values.
