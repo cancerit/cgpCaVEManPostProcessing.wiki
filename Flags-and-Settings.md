@@ -193,3 +193,4 @@ Contains the parameters listed above and related values.
 The list of flags to be applied to this sequencing type/species combination. The flag name is equal to the section title in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file.
 
 [### BEDFILES](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L96)
+The name (without location) of the bgzipped bed files used by certain flags (for example snps.gz).
