@@ -1,4 +1,5 @@
-```cgpFlagCaVEMan.pl -i <file_for_flagging.vcf>
+```
+cgpFlagCaVEMan.pl -i <file_for_flagging.vcf>
 -o <output.vcf>
 -m tumour.bam
 -n normal.bam 
@@ -10,5 +11,6 @@
 -s <species>
 -t <seq_type (genome|genomic|WGS|pulldown|exome|WXS|followup|AMPLICON|targeted|RNA_seq)>
 -flagConfig <flag.vcf.config.ini>
--flagToVcfConfig <path to flag.to.vcf.convert.ini>```
+-flagToVcfConfig <path to flag.to.vcf.convert.ini>
+```
 
