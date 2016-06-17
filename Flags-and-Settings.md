@@ -14,7 +14,7 @@ This section explains the contents of the [`flag.to.vcf.convert.ini`](https://gi
 * `info=[1|0]` info=1 defines that this is an INFO field flag ('soft flag') rather than a true filter (FILTER field).
 * If info=1 more fields are permitted:
  * `type` [Flag|Float etc] The type of INFO entry this corresponds to. See the [VCF spec]()
- * `val` [1|0] If `1` this ?INFO filed entry has a corresponding value
+ * `val` [1|0] If `1` this INFO field entry has a corresponding value
  * `intersect` 1 if this flag requires checking against a reference file
   * `optname` The short name of the commandline option containing the file to intersect with
   * `filename` The filename name passed to the commandline option containing the file to intersect with
@@ -102,13 +102,13 @@ A soft flag (in the INFO field), represents a position known to contain a SNP vi
 * filename=snps.bed.gz
 
 ### phasingFlag
-DESCRIPTION OF PHASING FLAG
+Phasing is a sequencing artefact where 'bleed through' of the adjacent bases causes a position to appear as a SNP. This is most commonly seen where the middle base of a triplet appears to be the same as neighbouring bases (ACA -> AAA).
 * info=0
 * id=PH
 * description=Mutant reads were on one strand (permitted proportion on other strand: `maxPhasingMinorityStrandReadProportion`), and mean mutant base quality was less than `minPassPhaseQual`
 
 ### annotationFlag
-Useful in sequencing types targeting genes and introns etc data (eg WXS) where positions are expected to be annotatable. This flag uses a bgzipped, tabix indexed bed file of annotatable positions to exclude those positions that can't be annotated.
+Useful in sequencing types targeting genes and introns etc data (eg WXS) where positions are expected to be annotatable. This flag uses a bgzipped, tabix indexed bed file of annotatable positions to exclude those positions that can't be annotated. **NB This is NOT the same as the coding flag**
 * info=0
 * id=AN
 * description=Position could not be annotated against a transcript using the supplied bed file
