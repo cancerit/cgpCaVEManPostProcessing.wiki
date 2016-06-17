@@ -162,7 +162,10 @@ Filter positions called where normal variant allele fraction (VAF) and tumour sa
 * description=Tumour sample mutant allele proportion - normal sample mutant allele proportion < `matchedNormalMaxMutProportion`
 
 ### alignmentScoreReadLengthAdjustedFlag
-A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user. This value is adjusted for the length of the reads, whereas [alnScoreMedianFlag](#alnScoreMedianFlag) is not. This allows for a standard cutoff in all data rather than on a readl length basis.
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases.
+
+Excessive clipping can lead to false positives and poorly mapped reads.  By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user. This value is adjusted for the length of the reads, whereas [alnScoreMedianFlag](#alnScoreMedianFlag) is not. This allows for a standard cutoff in all data rather than on a readl length basis.
+
 * info=1
 * val=1
 * id=ASRD
@@ -170,7 +173,10 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * description=A soft flag median (read length adjusted) alignment score of reads showing the variant allele
 
 ### clippingMedianFlag
-A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, another flag taking the number of clipped bases in variant supporting reads into account. Excessive clipping can lead to false positives and poorly mapped reads. By providing the median count clipped bases in reads presenting the variant allele we provide a filtering opportunity on the side of the user.
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, another flag taking the number of clipped bases in variant supporting reads into account.
+
+Excessive clipping can lead to false positives and poorly mapped reads.  By providing the median count clipped bases in reads presenting the variant allele we provide a filtering opportunity on the side of the user.
+
 * info=1
 * val=1
 * type=Float
@@ -178,7 +184,9 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 * description=A soft flag median number of soft clipped bases in variant supporting reads
 
 ### alnScoreMedianFlag
-A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases. Excessive clipping can lead to false positives and poorly mapped reads.By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user.
+A soft flag (INFO field), this time with an associated value. Useful in BWA-mem mapped data, the alignment score includes the number of clipped bases.
+
+Excessive clipping can lead to false positives and poorly mapped reads.  By providing the median alignment score of reads presenting the variant allele we provide a filtering opportunity on the side of the user.
 * info=1
 * val=1
 * type=Float
@@ -189,7 +197,7 @@ A soft flag (INFO field), this time with an associated value. Useful in BWA-mem 
 
 All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
 
-<SPECIES>_<SEQ_TYPE> <SECTION_NAME>, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
+`<SPECIES>_<SEQ_TYPE> <SECTION_NAME>`, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
 
 ### [PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
 Contains the parameters listed above and related values.
