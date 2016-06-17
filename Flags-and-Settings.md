@@ -118,23 +118,23 @@ Useful in sequencing types targeting genes and introns etc data (eg WXS) where p
 
 ### hiSeqDepthFlag
 Filters regions of high sequencing depth, usually caused by mismapped in the alignment process, therefore highly likely to be false positives.
-info=0
-id=HSD
-description=Position falls within a high sequencing depth region using the supplied bed file
-intersect=1
-optname=b
-filename=hi_seq_depth.bed.gz
+ * info=0
+ * id=HSD
+ * description=Position falls within a high sequencing depth region using the supplied bed file
+ * intersect=1
+ * optname=b
+ * filename=hi_seq_depth.bed.gz
 
 ### codingFlag
 Useful in sequencing types targeting coding regions etc (eg AMPLICON) where positions are expected to be coding. This soft flag (INFO field) uses a bgzipped, tabix indexed bed file of coding positions to exclude those positions that aren't annotated as coding.
-info=1
-val=0
-id=CA
-description=Position could not be annotated to a coding region of a transcript using the supplied bed file
-intersect=1
-type=Flag
-optname=ab
-filename=codingexon_regions.sub.bed.gz
+ * info=1
+ * val=0
+ * id=CA
+ * description=Position could not be annotated to a coding region of a transcript using the supplied bed file
+ * intersect=1
+ * type=Flag
+ * optname=ab
+ * filename=codingexon_regions.sub.bed.gz
 
 ### lowMutBurdenFlag
 Excludes mutations where the variant allele fraction in the tumour sample is less than 10%. Useful where specificity is required. It is inadvisable to apply this flag to data where subclonal mutations are being investigated.
