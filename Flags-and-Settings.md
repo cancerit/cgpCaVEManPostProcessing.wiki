@@ -25,7 +25,7 @@ This flag ensures we have reasonable depth of _real_ alleles in the tumour sampl
 
 * info=0
 * id=DTH
-* description=Less than 1/3 mutant alleles were >= `minDepthQual` base quality
+* description=Less than `depthCutoffProportion` mutant alleles were >= `minDepthQual` base quality
 
 ### readPositionFlag
 
