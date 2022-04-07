@@ -233,17 +233,29 @@ Caveman sometimes calls false positive variants in misaligned reads (mostly near
 * id=GAP
 * description=If variant is within `withinXBpOfDeletion` of an indel in reads without the variant and the indel is present in at least `minGapPresentInReads` percent of total reads and no variant reads have the indel.
 
+### mnvFlag
+
+Developed alongside the DERMATLAS project. If included, only MNVs will be flagged using the mnv flag. After all flags under [MNVFLAGLIST](#mnvflaglist) are applied to each SNV base within the MNV, mnvFlag will fail if _ALL bases_ in the MNV fail _all_ applied flags. Should one pass then the MNV itself will PASS. All failed flags are also stored under an `INFO` tag.
+
+- info=0
+- id=MNV
+- description=If any base in an MNV passes all other SNV flags, pass this variant. If all fail fail and merge failure list as well as adding INFO fields holding failed flags per base.
+
+
 ## Flag Settings
 
-All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
+All the highlighted settings highlighted in the [flags](#flags) section above are available for modification. We provide an example file for human in our distribution ([`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/Human/GRCh37d5/flag.vcf.config.ini)). The file has several sections that are required on a per species, sequence type basis. The naming pattern of the sections is as follows:
 
 `<SPECIES>_<SEQ_TYPE> <SECTION_NAME>`, so for the flaglist section of a human genomic data section would be `HUMAN_WGS FLAGLIST`
 
-### [PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L52)
+### [PARAMS](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/81eeb25a239988fa6bd3d4a52191a03467731699/config/Human/GRCh37d5/flag.vcf.config.ini#L1)
 Contains the parameters listed above and related values.
 
-### [FLAGLIST](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L75)
-The list of flags to be applied to this sequencing type/species combination. The flag name is equal to the section title in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/flag.to.vcf.convert.ini) file.
+### [FLAGLIST](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/81eeb25a239988fa6bd3d4a52191a03467731699/config/Human/GRCh37d5/flag.vcf.config.ini#L27)
+The list of flags to be applied to this sequencing type/species combination. The flag name is equal to the section title in the [`flag.to.vcf.convert.ini`](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/Human/GRCh37d5/flag.to.vcf.convert.ini) file.
 
-### [BEDFILES](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/human/flag.vcf.config.ini#L96)
+### [MNVFLAGLIST](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/master/config/Human/GRCh37d5/flag.vcf.config.ini)
+List of flags to be applied to MNVs (only applied if [`mnvFlag`](#mnvflag) is included in [FLAGLIST](#flaglist))
+
+### [BEDFILES](https://github.com/cancerit/cgpCaVEManPostProcessing/blob/81eeb25a239988fa6bd3d4a52191a03467731699/config/Human/GRCh37d5/flag.vcf.config.ini#L51)
 The name (without location) of the bgzipped bed files used by certain flags (for example snps.gz).
